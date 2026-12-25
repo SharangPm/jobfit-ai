@@ -1,0 +1,32 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background: #f8fafc; color: #111827; }
+.layout { max-width: 1180px; margin: 0 auto; padding: 32px 20px 64px; }
+header p { color: #4b5563; max-width: 760px; line-height: 1.55; }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; }
+@media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
+.card { background: #fff; border: 1px solid #e5e7eb; border-radius: 14px; padding: 20px; margin-top: 20px; }
+.grid .card { margin-top: 0; }
+label { display: block; font-weight: 600; margin-top: 14px; }
+textarea, input { width: 100%; margin-top: 6px; padding: 10px 12px; border: 1px solid #d1d5db; border-radius: 8px; font: inherit; }
+textarea { resize: vertical; line-height: 1.45; }
+.row { display: flex; gap: 10px; margin-top: 14px; }
+.row input { margin-top: 0; }
+button { background: #2563eb; color: #fff; border: 0; border-radius: 8px; padding: 11px 18px; font: inherit; font-weight: 600; cursor: pointer; }
+button:disabled { opacity: .6; cursor: wait; }
+button.ghost { background: #fff; color: #2563eb; border: 1px solid #bfdbfe; }
+button.small { padding: 4px 10px; }
+button.link { background: none; color: #2563eb; padding: 0; text-align: left; }
+.error { color: #b91c1c; }
+.muted { color: #6b7280; font-size: .92em; }
+.scoreRow { display: flex; gap: 24px; align-items: center; flex-wrap: wrap; }
+.bars { flex: 1; min-width: 220px; }
+.bar { height: 10px; background: #e5e7eb; border-radius: 999px; overflow: hidden; margin: 4px 0 12px; }
+.bar span { display: block; height: 100%; background: #2563eb; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+.chip { padding: 4px 11px; border-radius: 999px; font-size: .88em; font-weight: 600; }
+.chip.ok { background: #dcfce7; color: #166534; }
+.chip.miss { background: #fee2e2; color: #991b1b; }
+.chip.extra { background: #e0e7ff; color: #3730a3; }
+ul { line-height: 1.6; padding-left: 20px; }
+.history { list-style: none; padding: 0; }
+.history li { display: flex; gap: 14px; align-items: center; padding: 8px 0; border-top: 1px solid #f3f4f6; flex-wrap: wrap; }
