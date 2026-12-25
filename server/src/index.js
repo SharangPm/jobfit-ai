@@ -63,5 +63,11 @@ if (fs.existsSync(clientDist)) {
   app.get("*", (_req, res) => res.sendFile(path.join(clientDist, "index.html")));
 }
 
-const port = process.env.PORT || 5000;
-app.listen(port, () => console.log(`JobFit AI API listening on http://localhost:${port}`));
+// On Vercel the app runs as a serverless function (see /api/index.js);
+// everywhere else (local, Render) it listens on a port as usual.
+if (!process.env.VERCEL) {
+  const port = process.env.PORT || 5000;
+  app.listen(port, () => console.log(`JobFit AI API listening on http://localhost:${port}`));
+}
+
+export default app;

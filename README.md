@@ -171,6 +171,17 @@ npm test
 - Per-user accounts and saved resumes
 - Skill dictionary packs per role (frontend, backend, data, DevOps)
 
+## Deploy (free)
+
+**Vercel** — import this repo at vercel.com/new; `vercel.json` builds the
+client and runs the Express API as a serverless function (`api/index.js`).
+**Render** — New → Blueprint → select this repo; `render.yaml` creates a free
+web service serving the built client + API from one process.
+
+Both work with zero env vars. For persistent history set `MONGODB_URI`
+(free MongoDB Atlas); without it history is ephemeral on free tiers.
+Optionally set `OPENAI_API_KEY` for LLM suggestions.
+
 ## License
 
 MIT

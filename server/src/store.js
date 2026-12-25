@@ -7,7 +7,11 @@ import crypto from "node:crypto";
 //  - MongoDB (Mongoose) when MONGODB_URI is set -- the production path.
 //  - A local JSON file otherwise -- so the app runs with zero setup.
 // The routes never know which one is active.
-const dataDir = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "data");
+// Vercel's filesystem is read-only except /tmp; history there is ephemeral,
+// so set MONGODB_URI in production for persistent history.
+const dataDir = process.env.VERCEL
+  ? "/tmp/jobfit-ai-data"
+  : path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "data");
 const dataFile = path.join(dataDir, "analyses.json");
 
 class FileStore {

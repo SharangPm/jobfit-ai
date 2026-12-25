@@ -1,0 +1,19 @@
+# Render Blueprint — free web service.
+# Deploy: Render dashboard -> New -> Blueprint -> select this repo.
+# History uses the local JSON store unless MONGODB_URI is set (free-tier
+# disk is ephemeral, so set MONGODB_URI for persistent history).
+services:
+  - type: web
+    name: jobfit-ai
+    runtime: node
+    plan: free
+    buildCommand: npm install --prefix server && npm install --prefix client && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: MONGODB_URI
+        sync: false
+      - key: OPENAI_API_KEY
+        sync: false
